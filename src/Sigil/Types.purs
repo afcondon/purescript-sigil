@@ -8,6 +8,7 @@ module Sigil.Types
   , SuperclassInfo
   ) where
 
+import Prelude
 import Prim hiding (Constraint, Row)
 import Data.Maybe (Maybe)
 
@@ -25,6 +26,8 @@ data RenderType
   | TString String
   | TWildcard
   | TOperator RenderType String RenderType
+
+derive instance Eq RenderType
 
 type RowField = { label :: String, value :: RenderType }
 type Constraint = { className :: String, args :: Array RenderType }
